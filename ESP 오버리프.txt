@@ -1,0 +1,94 @@
+# Building and Testing a Simple Electric Circuit
+
+## 1. Introduction (서론)
+
+전기 회로는 전류가 흐르는 경로이다. 옴의 법칙에 따르면 저항이 일정할 때 전류는 전압에 비례한다. 이 실험의 목적은 간단한 회로를 구성하고 전압과 전류의 관계를 확인하는 것이다. 전압이 증가하면 전류도 같은 비율로 증가할 것이라는 가설이 설정되었다.
+
+Electric circuit is path where current can flow. According to Ohm's Law, when resistence is stable current is propotional. This experimental's purpose is that making simple current and observing the relastionship between voltage and current.
+
+## 2. Materials (준비물)
+
+- 직류 전원 공급 장치 1개 (1–3V 사용)
+- 100Ω 저항 1개 (정격 0.25W 이상)
+- 디지털 멀티미터 2개
+- 브레드보드 1개
+- 연결 전선 여러 개
+
+## 3. Methods (실험 방법)
+
+### 3.1 Circuit Preparation (회로 구성)
+
+먼저, 전원이 꺼진 상태에서 100Ω 저항이 브레드보드에 설치되고 전원과 연결되었다. 전류계는 저항과 직렬로, 전압계는 병렬로 연결되었으며 모든 연결 상태가 확인되었다.
+
+First, in state of power turned off 100Ω resistence was installed in breadboard and connected with power. Ammeter was connected with resistence in series, voltmeter was connected with resistence in parallel and all connecting was checked.
+
+### 3.2 Voltage and Current Measurement (전압 및 전류 측정)
+
+전류 제한은 40mA로 설정되었다. 전원이 켜진 후 저항 양단의 전압은 1.00V, 2.00V, 3.00V로 조절되었으며 각 조건에서 5초 후 전류가 측정되었다. 마지막으로 전원이 꺼졌다.
+
+Current limit was set to 40mA. After the power turned on resistence's both ends voltage was adjusted to 1.00V, 2.00V, 3.00V and at each condition, in 5 seconds current was measured.
+
+### 3.3 Data Recording (데이터 기록)
+
+각 조건에서 전압과 전류가 한 번씩 기록되었다. 측정값은 이론값과 비교되도록 표와 그래프로 정리되었다.
+
+At each condition, voltage and current was measured one time. Measurement was organized to table and graph to be compared with theoretical value.  
+
+## 4. Results (실험 결과)
+
+### 4.1 Relationship between Voltage and Current (전압과 전류의 관계)
+
+가상 예시에서 전압이 1.00V에서 3.00V로 증가할 때 전류는 9.8mA에서 29.5mA로 증가하였다. 이론값과의 차이는 최대 0.5mA였으며, 가설과 일치하는 경향이 나타났다.
+
+At virtual example, when voltage was increasing 1.00v to 3.00v current was increasing 9.8mA to 29.5mA. Difference with theoretical value was up to 0.5mA and it was tendency that corresponded hypothesis.
+
+| Voltage (V) | Theoretical (mA) | Example (mA) |
+|---|---|---|
+| 1.00 | 10.0 | 9.8 |
+| 2.00 | 20.0 | 19.7 |
+| 3.00 | 30.0 | 29.5 |
+
+### 4.2 Circuit Setup and Observations (회로 구성 및 관찰)
+
+회로도는 전류계의 직렬 연결과 전압계의 병렬 연결을 보여준다. 예시 데이터에는 특이값이 없으며, 실제 관찰 사항과 측정 불확도는 실험 후 기록해야 한다.
+
+Circuit diagram shows ammeter's series connection and voltmeter's parallel connection. In example data there is not outlier and observation and measurement uncertainty should be recorded after experiment. 
+
+### 4.3 Calculation of Theoretical Current (이론 전류 계산)
+
+이론 전류는 옴의 법칙(I = V/R)으로 계산된다. 전압이 2.00V일 때 이론 전류는 다음과 같다.
+
+Theoretical current is caculated from Ohm's Law(I = V/R). When voltage is 2.00V theoretical current is as follows
+
+I = 2.00 / 100 = 0.0200A = 20.0mA
+
+예시값 19.7mA의 상대 오차는 1.5%이다.
+
+Example value's 19.7mA relative error is 1.5%.
+
+## 5. Discussion (고찰)
+
+### 5.1 Interpretation of Findings (결과 해석)
+
+예시에서 전압이 세 배가 되었을 때 전류도 약 세 배가 되었다. 이는 전류가 전압에 비례한다는 옴의 법칙과 일치한다.
+
+At example when voltage was been three times current was been about three times. It is correspond Ohm's Law that explains current is 
+proportional to voltage.
+
+### 5.2 Error Analysis and Limitations (오차 및 한계)
+
+저항값의 오차는 계통 오차를, 전압의 변동은 우연 오차를 일으킬 수 있다. 각 조건에서 한 번만 측정하도록 설계되어 결과의 신뢰도를 평가하기 어렵다.
+
+Resistence value's error can cause system error and voltage transformation can cause coincidnece error. Evaluating result's trust is difficult because in each condition voltage and current are	 designed to estimate one time.
+
+### 5.3 Applications and Recommendations (활용 및 개선 방안)
+
+옴의 법칙은 LED에 적절한 저항을 선택하여 과도한 전류를 방지하는 데 활용된다. 후속 실험에서는 각 조건에서 세 번 이상 측정하고 평균을 비교하는 것이 좋다.
+
+Ohm's Law is utilized to prevent excessive current choosing resistence that propers to LED. In follow up experiment at each condition comparing average measured more than three times is good.
+
+## 6. Conclusion (결론)
+
+예시 결과는 전압과 전류가 비례한다는 가설과 일치한다. 실제 실험에서도 같은 경향이 확인된다면 실험 목적이 달성될 것이다. 이러한 관계는 전기 부품을 보호하는 데 중요하며, 후속 실험에서는 여러 저항과 반복 측정을 통해 한계를 보완할 수 있다.
+
+Example result is correspond with hypothesis that voltage is proportional to current. If in actual experiment same tendency is checked experiment's purpose will be achieved. This relationship is important at protecting electrical components and in follow-up experiment you can address limit through various resistences and repeat measurement.
