@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleFinder — AI Fashion Search</title>
+<style>
+:root{color-scheme:light;--ink:#20211f;--muted:#73766e;--line:#dedfd7;--paper:#f6f6f1;--accent:#d9ef91}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}header{border-bottom:1px solid var(--line)}nav{max-width:1120px;margin:auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:-1.2px;font-size:25px}.brand span{color:#718238}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:750;color:var(--muted)}main{max-width:1120px;margin:auto;padding:54px 24px 70px}.hero{margin-bottom:32px}h1{font-size:clamp(36px,6vw,66px);letter-spacing:-.065em;line-height:1.05;margin:12px 0 16px}.hero p,.sub{color:var(--muted);line-height:1.6;margin:0;font-size:14px}.panel{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;background:white;border:1px solid var(--line);border-radius:20px;padding:24px}.drop{position:relative;min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;border:1.5px dashed #bfc3b4;border-radius:13px;background:#fafbf7;text-align:center;padding:20px;overflow:hidden;cursor:pointer}.drop.drag{background:#ecf7cd;border-color:#647c2c}.drop:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #6b812c;outline-offset:3px}.drop img{width:100%;height:300px;object-fit:contain}.upload-icon{font-size:32px;line-height:1}.drop strong{font-size:15px}.drop small{color:var(--muted)}.controls{display:flex;flex-direction:column;justify-content:center;gap:15px;padding:12px 0}.controls h2{font-size:25px;letter-spacing:-.8px;margin:0}.filename{overflow-wrap:anywhere;font-size:13px;color:var(--muted)}.buttons{display:flex;gap:8px;align-items:stretch}.primary,.secondary{border:1px solid var(--ink);border-radius:9px;padding:14px 19px;font-weight:750}.primary{background:var(--ink);color:#fff;flex:1}.primary:hover:not(:disabled){background:#3a3d32}.secondary{background:white}.status{min-height:24px;font-size:13px;line-height:1.6;color:var(--muted)}.status.error{color:#a82424}.status.busy::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid #ccd0c1;border-top-color:#20211f;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}@keyframes spin{to{transform:rotate(360deg)}}.result-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:38px}h2{letter-spacing:-.8px}.result-head h2{font-size:27px;margin:0 0 14px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}.chip{border:1px solid var(--line);border-radius:30px;padding:7px 11px;background:white;font-size:12px}.query{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.product{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;display:flex;flex-direction:column}.product-image{aspect-ratio:1/1;background:#eeefe9;display:grid;place-items:center;color:var(--muted);font-size:13px}.product-image img{width:100%;height:100%;object-fit:contain;min-height:0}.product-info{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.product-name{font-size:15px;font-weight:700;overflow-wrap:anywhere}.score{align-self:flex-start;background:var(--accent);padding:4px 8px;border-radius:5px;font-size:11px;font-weight:750}.price{font-weight:750;font-size:17px}.source{color:var(--muted);font-size:12px}.product a{color:var(--ink);font-size:13px;font-weight:650;text-decoration:none;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}.product a:hover{text-decoration:underline}.empty{border:1px dashed var(--line);border-radius:10px;padding:32px;text-align:center;color:var(--muted);font-size:14px}.hidden,[hidden]{display:none!important}footer{border-top:1px solid var(--line);padding:20px 24px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:700px){main{padding-top:34px}.panel{grid-template-columns:1fr;gap:12px;padding:16px}.drop{min-height:230px}.drop img{height:240px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.eyebrow{letter-spacing:1px}}@media(max-width:360px){.grid{grid-template-columns:1fr}.buttons{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand">STYLE<span>FINDER.</span></div><div class="eyebrow">AI FASHION SEARCH</div></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">VISUAL SEARCH / FASHIONCLIP</div><h1>Find your next<br>favorite piece.</h1><p>Upload a photo of a piece you love. AI will find similar items for you.</p></section>
+<form id="searchForm" class="panel" enctype="multipart/form-data">
+  <div id="dropZone" class="drop" role="button" tabindex="0" aria-label="Choose an image or drag and drop it here">
+    <div id="placeholder"><div class="upload-icon">↥</div><strong>Drag and drop an image or click to browse</strong><br><small>JPG, PNG, WEBP · Up to 10 MB</small></div>
+    <img id="preview" alt="Uploaded clothing image" hidden>
+  </div>
+  <input id="imageInput" type="file" name="image" accept="image/jpeg,image/png,image/webp" hidden>
+  <div class="controls"><div class="eyebrow">01 / UPLOAD &amp; SEARCH</div><h2>What are you looking for?</h2><p class="sub">Choose a clear photo of the clothing item and click Search.</p><div id="fileName" class="filename">No image selected</div><div class="buttons"><button id="searchBtn" class="primary" type="submit" disabled>AI Product Search ↗</button><button id="clearBtn" class="secondary" type="button" disabled>Reset</button></div><div id="status" class="status" role="status" aria-live="polite"></div></div>
+</form>
+<section id="resultsSection" hidden aria-label="Search results"><div class="result-head"><h2>Search results</h2><span id="resultCount" class="sub"></span></div><div id="attributes" class="chips" hidden></div><div id="queries" class="query" hidden></div><div id="products" class="grid"></div><div id="empty" class="empty" hidden>No matching products found. Try searching with a different image.</div></section>
+</main>
+<footer>STYLEFINDER / Powered by FashionCLIP &amp; Flask</footer>
+<script>
+// Flask API endpoint. Use a relative path when Flask serves this page.
+const API_URL = '/api/search';
+const $ = id => document.getElementById(id);
+const input = $('imageInput'), drop = $('dropZone'), preview = $('preview');
+const searchBtn = $('searchBtn'), clearBtn = $('clearBtn');
+let selectedFile = null, previewUrl = null, busy = false;
+function setStatus(message, type = '') {
+  $('status').textContent = message;
+  $('status').className = 'status' + (type ? ' ' + type : '');
+}
+function updateButtons() {
+  searchBtn.disabled = busy || !selectedFile;
+  clearBtn.disabled = busy || !selectedFile;
+  input.disabled = busy;
+  drop.setAttribute('aria-disabled', String(busy));
+  searchBtn.textContent = busy ? 'Searching…' : 'AI Product Search ↗';
+}
+function clearResults() {
+  $('resultsSection').hidden = true;
+  $('products').replaceChildren();
+  $('attributes').replaceChildren();
+  $('queries').textContent = '';
+}
+function clearFile() {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  selectedFile = null; previewUrl = null; input.value = '';
+  preview.removeAttribute('src'); preview.hidden = true; $('placeholder').hidden = false;
+  $('fileName').textContent = 'No image selected';
+  clearResults(); setStatus(''); updateButtons();
+}
+function selectFile(file) {
+  if (busy || !file) return;
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    setStatus('Please select a JPG, PNG, or WEBP image.', 'error'); return;
+  }
+  if (file.size > 10 * 1024 * 1024 || file.size === 0) {
+    setStatus('Please select a non-empty image no larger than 10 MB.', 'error'); return;
+  }
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  selectedFile = file; previewUrl = URL.createObjectURL(file);
+  preview.src = previewUrl; preview.hidden = false; $('placeholder').hidden = true;
+  $('fileName').textContent = `${file.name} · ${(file.size / 1024).toFixed(0)} KB`;
+  clearResults(); setStatus('Ready to search.'); updateButtons();
+}
+preview.addEventListener('error', () => { if(selectedFile && !busy){clearFile();setStatus('Unable to open this image. Please select another file.','error');} });
+drop.addEventListener('click', () => { if (!busy) input.click(); });
+drop.addEventListener('keydown', e => { if (!busy && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); input.click(); } });
+input.addEventListener('change', () => { selectFile(input.files[0]); input.value = ''; });
+for (const event of ['dragenter','dragover']) drop.addEventListener(event, e => { e.preventDefault(); if(!busy) drop.classList.add('drag'); });
+for (const event of ['dragleave','drop']) drop.addEventListener(event, e => { e.preventDefault(); drop.classList.remove('drag'); });
+drop.addEventListener('drop', e => selectFile(e.dataTransfer.files[0]));
+clearBtn.addEventListener('click', clearFile);
+function safeUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  try { const url = new URL(value, location.origin); return ['http:', 'https:'].includes(url.protocol) ? url.href : null; } catch { return null; }
+}
+function element(tag, className, text) {
+  const node = document.createElement(tag); if(className) node.className = className;
+  if(text !== undefined) node.textContent = text; return node;
+}
+function renderResults(data) {
+  // Response contract: { products: [...], attributes?: {...} or [...], queries?: [...] }
+  if (!data || !Array.isArray(data.products)) throw new Error('The server response is missing the products array.');
+  const products = data.products.filter(p => p && typeof p === 'object');
+  $('products').replaceChildren(); $('attributes').replaceChildren();
+  const groups = Array.isArray(data.attributes) ? data.attributes : [data.attributes];
+  for(const group of groups) {
+    if(!group || typeof group !== 'object') continue;
+    for(const [key, val] of Object.entries(group)) {
+      const value = typeof val === 'object' && val !== null ? val.label : val;
+      if(typeof value === 'string' || typeof value === 'number') $('attributes').append(element('span','chip',`${key}: ${value}`));
+    }
+  }
+  $('attributes').hidden = !$('attributes').childElementCount;
+  const queries = Array.isArray(data.queries) ? data.queries.flat().filter(q=>typeof q === 'string') : typeof data.query === 'string' ? [data.query] : [];
+  $('queries').textContent = queries.length ? 'Search queries: ' + queries.join(' / ') : '';
+  $('queries').hidden = !queries.length;
+  for (const product of products) {
+    const card = element('article','product');
+    const imageBox = element('div','product-image','No image available');
+    const imageUrl = safeUrl(product.image_url || product.thumbnail);
+    if(imageUrl) { const img = element('img'); img.src = imageUrl; img.alt = String(product.title || product.name || 'Product image'); img.loading = 'lazy'; img.addEventListener('error',()=>{imageBox.textContent='Unable to load image.';},{once:true}); imageBox.replaceChildren(img); }
+    const info = element('div','product-info');
+    if(typeof product.similarity === 'number' && Number.isFinite(product.similarity)) info.append(element('span','score',`Similarity: ${product.similarity.toFixed(3)}`));
+    info.append(element('div','product-name',String(product.title || product.name || 'Untitled product')));
+    if(product.price != null) info.append(element('div','price',String(product.price)));
+    if(product.source) info.append(element('div','source',String(product.source)));
+    const url = safeUrl(product.link || product.url);
+    if(url){ const link=element('a','', 'View product ↗'); link.href=url; link.target='_blank'; link.rel='noopener noreferrer'; info.append(link); }
+    card.append(imageBox,info); $('products').append(card);
+  }
+  $('resultCount').textContent = `${products.length} ${products.length === 1 ? "product" : "products"}`;
+  $('empty').hidden = products.length !== 0;
+  $('resultsSection').hidden = false;
+}
+$('searchForm').addEventListener('submit', async e => {
+  e.preventDefault(); if(!selectedFile || busy) return;
+  busy = true; updateButtons(); clearResults(); setStatus('Analyzing your image and searching for similar products…', 'busy');
+  const formData = new FormData();
+  formData.append('image', selectedFile, selectedFile.name);
+  try {
+    const response = await fetch(API_URL, {method:'POST', body:formData});
+    let data;
+    try { data = await response.json(); } catch { throw new Error(`The server did not return JSON (HTTP ${response.status}).`); }
+    if(!response.ok || data?.error) throw new Error(data?.error || `Server error (HTTP ${response.status})`);
+    renderResults(data); setStatus('Search complete.');
+  } catch(error) {
+    setStatus(error instanceof TypeError ? 'Unable to connect to the server. Make sure Flask is running.' : (error.message || 'Search failed.'), 'error');
+  } finally { busy = false; updateButtons(); }
+});
+</script>
+</body>
+</html>
