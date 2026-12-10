@@ -1,13 +1,16 @@
 import os
 from dotenv import load_dotenv
 import requests
+from PIL import Image, UnidentifiedImageError
+import io
+from .image_process import image_similarity
 
 load_dotenv()
 
 API_KEY = os.getenv("SERPAPI_KEY")
 
 
-def search_products(query, limit=20):
+def search_products(query, origin_image,limit=20):
 
     params = {
         "engine": "google_shopping",
@@ -34,6 +37,17 @@ def search_products(query, limit=20):
 
     for item in data.get("shopping_results", [])[:limit]:
 
+
+
+
+        
+        image_url = item.get("thumbnail")
+        response = requests.get(image_url, timeout=10)
+        response.raise_for_status()
+        img = Image.open(io.BytesIO(response.content)) 
+
+        similarity_score = image_similarity(origin_image, img)
+
         products.append({
             "query" : query,
             "title": item.get("title"),
@@ -41,7 +55,7 @@ def search_products(query, limit=20):
             "image_url": item.get("thumbnail"),
             "link": item.get("link") or item.get("product_link"),
             "source": item.get("source"),
-            "similarity": 0.8
+            "similarity": similarity_score
         })
 
     return products

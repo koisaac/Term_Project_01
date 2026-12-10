@@ -1,6 +1,6 @@
 from flask import Blueprint, jsonify, request
-from modules.search.search_clothes import search_clothes
-from modules.make_keyword.make_dumy import make_dumy
+from modules.search_clothes import search_clothes
+from modules.make_keyword import make_keyword
 from PIL import Image, UnidentifiedImageError
 
 
@@ -11,7 +11,7 @@ api_bp = Blueprint('api', __name__, url_prefix='/api')
 def search():
 
     if request.method == 'GET':
-        query_data = make_dumy()  # Get the dummy query data
+        query_data = make_keyword()  # Get the dummy query data
         search_results = search_clothes(query_data)  # Perform the search using the dummy data
         return jsonify({"groups": search_results}), 200
     elif request.method == 'POST':

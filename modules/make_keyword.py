@@ -97,7 +97,7 @@ def _queries(item, languages):
     return queries
 
 
-def make_keyword(features, languages=("ko", "en")):
+def make_keyword(features, languages=("en")):
     """Return grouped queries compatible with search_clothes(List[dict]).
 
     Each item has a UI category and a list of shopping query strings.
@@ -126,8 +126,3 @@ def make_keyword(features, languages=("ko", "en")):
     return [{"category": group, "queries": queries}
             for group, queries in grouped.items()]
 
-
-def make_keyword_list(features, languages=("ko", "en")):
-    """Return the original README's flat List[str] format."""
-    groups = make_keyword(features, languages)
-    return list(dict.fromkeys(query for group in groups for query in group["queries"]))
