@@ -63,7 +63,7 @@ def crop_from_segmentation(image, segmentation, remove_background=True,
     if include_dress:
         groups["dresses"] = (7,)
 
-    result = {}
+    result = []
     width, height = image.size
     for category, ids in groups.items():
         # Make a binary mask for each clothing group.
@@ -77,7 +77,7 @@ def crop_from_segmentation(image, segmentation, remove_background=True,
         if remove_background:
             white = Image.new("RGB", cropped.size, "white")
             cropped = Image.composite(cropped, white, mask.crop(box))
-        result[category] = cropped
+        result.append(cropped)
 
     return result
 
@@ -95,22 +95,3 @@ def crop_clothes(source, remove_background=True, min_area=0.005,
     return crop_from_segmentation(image, segmentation, remove_background,
                                   min_area, include_dress)
 
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Crop clothes from a photo")
-    parser.add_argument("image", help="Input image path")
-    parser.add_argument("--output", default="cropped", help="Output directory")
-    parser.add_argument("--keep-background", action="store_true")
-    parser.add_argument("--include-dress", action="store_true")
-    args = parser.parse_args()
-
-    crops = crop_clothes(args.image, not args.keep_background,
-                         include_dress=args.include_dress)
-    folder = Path(args.output)
-    folder.mkdir(parents=True, exist_ok=True)
-    for category, image in crops.items():
-        path = folder / f"{category}.png"
-        image.save(path)
-        print(f"Saved: {path}")
-    if not crops:
-        print("No supported clothing detected.")

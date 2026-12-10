@@ -10,8 +10,8 @@ load_dotenv()
 API_KEY = os.getenv("SERPAPI_KEY")
 
 
-def search_products(query, origin_image,limit=20):
-
+def search_products(query, origin_image,limit=20,max_list = 30):
+    
     params = {
         "engine": "google_shopping",
         "q": query,
@@ -35,7 +35,7 @@ def search_products(query, origin_image,limit=20):
 
     products = []
 
-    for item in data.get("shopping_results", [])[:limit]:
+    for item in data.get("shopping_results", [])[:max_list]:
 
 
 
@@ -57,5 +57,6 @@ def search_products(query, origin_image,limit=20):
             "source": item.get("source"),
             "similarity": similarity_score
         })
+    desc_items = sorted(products, key=lambda x: x["similarity"], reverse=True)
 
-    return products
+    return desc_items[:limit]
