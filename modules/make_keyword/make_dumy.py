@@ -2,7 +2,7 @@ DUMY_QUERY = [
         {
         "category": "tops",
         "queries": [
-            "oversized black graphic t-shirt",
+            "oversized black graphic t-shirt"
         ]
     },
     {

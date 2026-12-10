@@ -35,12 +35,13 @@ def search_products(query, limit=20):
     for item in data.get("shopping_results", [])[:limit]:
 
         products.append({
+            "query" : query,
             "title": item.get("title"),
             "price": item.get("price"),
             "image_url": item.get("thumbnail"),
             "link": item.get("link") or item.get("product_link"),
             "source": item.get("source"),
-            "similarity": None
+            "similarity": 0.8
         })
 
     return products
