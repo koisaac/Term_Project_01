@@ -1,28 +1,18 @@
-import os
-from dotenv import load_dotenv
+
 from modules.search.search_products import search_products
 
-load_dotenv()
-
-API_KEY = os.getenv("SERPAPI_KEY")
 
 
-
-
-
-DUMMY_SEARCH_KEY_WORD = [
-    {
-        "category": "tops",
-        "queries": [
-            "oversized black graphic t-shirt",
-        ]
-    },
-    {
-        "category": "bottoms",
-        "queries": [
-            "washed blue wide leg jeans",
-        ]
-    }
-]
-
-def search_clothes():
+def search_clothes(search_key_words, limit=20):
+    results = []
+    for item in search_key_words:
+        category = item["category"]
+        queries = item["queries"]
+        for query in queries:
+            products = search_products(query, limit)
+            results.append({
+                "category": category,
+                "query": query,
+                "products": products
+            })
+    return results
