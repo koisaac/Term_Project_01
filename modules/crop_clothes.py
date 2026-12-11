@@ -52,7 +52,7 @@ def get_segmentation(image):
 
 def crop_from_segmentation(image, segmentation, remove_background=True,
                            min_area=0.005, include_dress=False):
-    """Return only detected garments as {category: PIL.Image.Image}."""
+    """Return a list of garment crops that meet the minimum mask area."""
     if not 0 <= min_area <= 1:
         raise ValueError("min_area must be between 0 and 1")
     if segmentation.size != image.size or segmentation.mode != "L":
@@ -84,11 +84,10 @@ def crop_from_segmentation(image, segmentation, remove_background=True,
 
 def crop_clothes(source, remove_background=True, min_area=0.005,
                  include_dress=False):
-    """Crop tops and bottoms; missing categories are omitted.
+    """Segment a photo of one person and return the detected garments as RGB images.
 
-    Input: path, PIL image, bytes or file object.
-    Output: dictionary of RGB PIL images, not JSON.
-    Designed for one person per photo.
+    The source can be a path, a PIL image, bytes, or a file object.
+    Detected tops come first, followed by bottoms and any enabled dress crop.
     """
     image = open_image(source)
     segmentation = get_segmentation(image)

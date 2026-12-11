@@ -1,3 +1,5 @@
+"""Serve the StyleFinder homepage and register the image search API."""
+
 from flask import Flask, render_template
 from routes.api import api_bp
 
